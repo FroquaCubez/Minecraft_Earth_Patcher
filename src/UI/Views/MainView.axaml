@@ -9,79 +9,104 @@
 	<UserControl.Styles>
 		<Style Selector="Button.tab">
 			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
 			<Setter Property="BorderThickness" Value="0"/>
-			<Setter Property="Padding" Value="16,6"/>
-			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="Padding" Value="36,14"/>
+			<Setter Property="FontSize" Value="17"/>
+			<Setter Property="FontWeight" Value="Bold"/>
 			<Setter Property="Margin" Value="0"/>
+			<Setter Property="CornerRadius" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Foreground" Value="#808080"/>
+			<Setter Property="FontFamily" Value="{StaticResource FontMinecraftSeven}"/>
+		</Style>
+		<Style Selector="Button.tab:pointerover">
+			<Setter Property="Foreground" Value="#b0b0b0"/>
 		</Style>
 	</UserControl.Styles>
 
-	<Grid HorizontalAlignment="Stretch" RowDefinitions="1*, 5*, 1*">
-		<Label Grid.Row="0" FontSize="40" VerticalAlignment="Center" HorizontalAlignment="Center">Minecraft Earth Patcher</Label>
+	<Grid>
+		<Image Stretch="UniformToFill" Source="avares://MCEPatcher.UI/Assets/Backgrounds/background.png"/>
 
-		<Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top">
-			<Grid RowDefinitions="Auto,*">
-				<StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
-					<StackPanel Margin="0,0,5,0">
-						<Button Content="Android" Click="SelectAndroid" Classes="tab"/>
-						<Rectangle Height="2" Fill="{DynamicResource SystemControlHighlightAccentBrush}" IsVisible="{Binding IsAndroidSelected}"/>
-					</StackPanel>
-					<StackPanel>
-						<Button Content="iOS" Click="SelectIos" Classes="tab"/>
-						<Rectangle Height="2" Fill="{DynamicResource SystemControlHighlightAccentBrush}" IsVisible="{Binding IsIosSelected}"/>
-					</StackPanel>
-				</StackPanel>
-				<ScrollViewer Grid.Row="1" IsVisible="{Binding IsAndroidSelected}" AllowAutoHide="False">
-			<StackPanel VerticalAlignment="Top" Margin="0 0 0 60">
+		<Rectangle Fill="#99000000"/>
 
-				<Grid HorizontalAlignment="Center" Margin="0 0 0 15">
+		<Border Background="#2a2a2a" BorderBrush="#1a1a1a" BorderThickness="4" CornerRadius="4" Margin="16">
+			<Grid RowDefinitions="Auto, *, Auto">
+
+				<Border Grid.Row="0" Padding="16,20,16,12">
+					<TextBlock Text="MINECRAFT EARTH PATCHER" FontFamily="{StaticResource FontMinecraft}" Foreground="#0094FF" HorizontalAlignment="Center" FontSize="28" LetterSpacing="5" TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,10"/>
+				</Border>
+
+				<Grid Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+					<Grid RowDefinitions="Auto,*">
+
+						<Border Grid.Row="0" BorderBrush="#3a3a3a" BorderThickness="0,3,0,3" HorizontalAlignment="Stretch" Background="#1a1a1a">
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+								<StackPanel>
+									<Button Content="ANDROID" Click="SelectAndroid" Classes="tab"/>
+									<Rectangle Height="4" Fill="#7CB342" IsVisible="{Binding IsAndroidSelected}"/>
+									<Rectangle Height="1" Fill="#5B8C32" IsVisible="{Binding IsAndroidSelected}" Margin="0,1,0,0"/>
+								</StackPanel>
+								<Rectangle Width="2" Fill="#2a2a2a" Margin="0,4"/>
+								<StackPanel>
+									<Button Content="iOS" Click="SelectIos" Classes="tab"/>
+									<Rectangle Height="4" Fill="#0195FF" IsVisible="{Binding IsIosSelected}"/>
+									<Rectangle Height="1" Fill="#0066CC" IsVisible="{Binding IsIosSelected}" Margin="0,1,0,0"/>
+								</StackPanel>
+							</StackPanel>
+						</Border>
+
+						<ScrollViewer Grid.Row="1" IsVisible="{Binding IsAndroidSelected}" AllowAutoHide="False" Margin="0,3,0,0">
+			<StackPanel VerticalAlignment="Top" Margin="0,10,0,30">
+
+				<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="Auto"/>
 						<ColumnDefinition Width="Auto"/>
 					</Grid.ColumnDefinitions>
-					<TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding ApkFile}" Margin="0, 0, 10, 0"/>
-					<Button Grid.Column="1" Click="PickApkFile">Select</Button>
+					<TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding ApkFile}" Margin="0,0,10,0" Foreground="#b0b0b0" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+					<Button Grid.Column="1" Click="PickApkFile" Classes="select">Select APK</Button>
 				</Grid>
 
-				<ToggleSwitch IsChecked="{Binding IsSimpleMode}" OffContent="Custom Mode" OnContent="Simple Mode" HorizontalAlignment="Center" Margin="0 0 0 15"/>
+				<ToggleSwitch IsChecked="{Binding IsSimpleMode}" OffContent="Custom Mode" OnContent="Simple Mode" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
 				<StackPanel IsVisible="{Binding IsSimpleMode}">
-					<Border BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-						<StackPanel HorizontalAlignment="Center" Margin="10">
-							<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+					<Border Classes="card" Width="360">
+						<StackPanel HorizontalAlignment="Center" Margin="15">
+							<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto"/>
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-								<ComboBox Grid.Column="1" SelectedIndex="{Binding SimpleProtocol}">
+								<ComboBox Grid.Column="1" SelectedIndex="{Binding SimpleProtocol}" Margin="10,0,0,0">
 									<ComboBoxItem>Http</ComboBoxItem>
 									<ComboBoxItem>Https</ComboBoxItem>
 								</ComboBox>
 							</Grid>
-							<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+							<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto"/>
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Hostname/IP:</Label>
-								<TextBox Text="{Binding SimpleHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
+								<TextBox Text="{Binding SimpleHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 							</Grid>
-							<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+							<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto"/>
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">App name:</Label>
-								<TextBox Text="{Binding AppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200"/>
+								<TextBox Text="{Binding AppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 							</Grid>
-							<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+							<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto"/>
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Short app name:</Label>
-								<TextBox Text="{Binding AppNameShort}" Grid.Column="1" MaxLength="20" TextWrapping="Wrap" MaxWidth="200"/>
+								<TextBox Text="{Binding AppNameShort}" Grid.Column="1" MaxLength="20" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 							</Grid>
 							<Grid HorizontalAlignment="Center">
 								<Grid.ColumnDefinitions>
@@ -89,7 +114,7 @@
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Package name/id:</Label>
-								<TextBox Text="{Binding PackageName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200"/>
+								<TextBox Text="{Binding PackageName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 							</Grid>
 						</StackPanel>
 					</Border>
@@ -102,18 +127,18 @@
 							<ColumnDefinition Width="Auto"/>
 						</Grid.ColumnDefinitions>
 						<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change locator address</Label>
-						<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeLocatorAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+						<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeLocatorAddress}" OffContent="No" OnContent="Yes"/>
 					</Grid>
 
-					<Border IsVisible="{Binding ChangeLocatorAddress}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-						<StackPanel HorizontalAlignment="Center" Margin="10">
-							<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+					<Border IsVisible="{Binding ChangeLocatorAddress}" Classes="card" Width="360">
+						<StackPanel HorizontalAlignment="Center" Margin="15">
+							<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 								<Grid.ColumnDefinitions>
 									<ColumnDefinition Width="Auto"/>
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-								<ComboBox Grid.Column="1" SelectedIndex="{Binding LocatorProtocol}">
+								<ComboBox Grid.Column="1" SelectedIndex="{Binding LocatorProtocol}" Margin="10,0,0,0">
 									<ComboBoxItem>Http</ComboBoxItem>
 									<ComboBoxItem>Https</ComboBoxItem>
 								</ComboBox>
@@ -124,19 +149,19 @@
 									<ColumnDefinition Width="Auto"/>
 								</Grid.ColumnDefinitions>
 								<Label Grid.Column="0" VerticalAlignment="Center">Hostname/IP:</Label>
-								<TextBox Text="{Binding LocatorHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
+								<TextBox Text="{Binding LocatorHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 							</Grid>
 						</StackPanel>
 					</Border>
 
-					<StackPanel Width="370">
+					<StackPanel Width="380">
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="Auto"/>
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Disable sunset time check</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableSunsetTimeCheck}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableSunsetTimeCheck}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -144,7 +169,7 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Disable license check</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableLicenseCheck}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableLicenseCheck}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -152,7 +177,7 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Disable Telemetry</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableTelemetry}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableTelemetry}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -160,7 +185,7 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Disable msa login signature validation</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableMsaLoginSignatureValidation}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding DisableMsaLoginSignatureValidation}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -168,18 +193,18 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change app name</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeAppName}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeAppName}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 
-						<Border IsVisible="{Binding ChangeAppName}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-							<StackPanel HorizontalAlignment="Center" Margin="10">
-								<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+						<Border IsVisible="{Binding ChangeAppName}" Classes="card" Width="360">
+							<StackPanel HorizontalAlignment="Center" Margin="15">
+								<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 									<Grid.ColumnDefinitions>
 										<ColumnDefinition Width="Auto"/>
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">App name:</Label>
-									<TextBox Text="{Binding AppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding AppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -187,12 +212,12 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Short app name:</Label>
-									<TextBox Text="{Binding AppNameShort}" Grid.Column="1" MaxLength="20" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding AppNameShort}" Grid.Column="1" MaxLength="20" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 							</StackPanel>
 						</Border>
 
-						<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangeAppName}"/>
+						<Rectangle Width="360" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangeAppName}"/>
 
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -200,23 +225,23 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change package name</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePackageName}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePackageName}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 
-						<Border IsVisible="{Binding ChangePackageName}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-							<StackPanel HorizontalAlignment="Center" Margin="10">
+						<Border IsVisible="{Binding ChangePackageName}" Classes="card" Width="360">
+							<StackPanel HorizontalAlignment="Center" Margin="15">
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
 										<ColumnDefinition Width="Auto"/>
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Package name/id:</Label>
-									<TextBox Text="{Binding PackageName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding PackageName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 							</StackPanel>
 						</Border>
 
-						<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangePackageName}"/>
+						<Rectangle Width="360" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangePackageName}"/>
 
 						<Grid HorizontalAlignment="Center">
 							<Grid.ColumnDefinitions>
@@ -224,18 +249,18 @@
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
 							<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Login server single domain mode</Label>
-							<ToggleSwitch Grid.Column="1" IsChecked="{Binding LoginServerSingleDomainMode}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+							<ToggleSwitch Grid.Column="1" IsChecked="{Binding LoginServerSingleDomainMode}" OffContent="No" OnContent="Yes"/>
 						</Grid>
 
-						<Border IsVisible="{Binding LoginServerSingleDomainMode}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-							<StackPanel HorizontalAlignment="Center" Margin="10">
-								<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+						<Border IsVisible="{Binding LoginServerSingleDomainMode}" Classes="card" Width="360">
+							<StackPanel HorizontalAlignment="Center" Margin="15">
+								<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 									<Grid.ColumnDefinitions>
 										<ColumnDefinition Width="Auto"/>
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-									<ComboBox Grid.Column="1" SelectedIndex="{Binding LoginServerProtocol}">
+									<ComboBox Grid.Column="1" SelectedIndex="{Binding LoginServerProtocol}" Margin="10,0,0,0">
 										<ComboBoxItem>Http</ComboBoxItem>
 										<ComboBoxItem>Https</ComboBoxItem>
 									</ComboBox>
@@ -246,7 +271,7 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Hostname/IP:</Label>
-									<TextBox Text="{Binding LoginServerHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding LoginServerHostname}" Grid.Column="1" PlaceholderText="192.168.1.x" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -254,7 +279,7 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change MSA login service address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeMSALoginServiceAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeMSALoginServiceAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -262,7 +287,7 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change PlayFab API address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePlayfabApiAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePlayfabApiAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -270,7 +295,7 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change XboxAB address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxABAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxABAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -278,12 +303,12 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change Xbox live address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxLiveAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxLiveAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
 							</StackPanel>
 						</Border>
 
-						<Border IsVisible="{Binding !LoginServerSingleDomainMode}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="370" Padding="10">
+						<Border IsVisible="{Binding !LoginServerSingleDomainMode}" Classes="card" Width="380" Padding="15">
 							<StackPanel>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -291,17 +316,17 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change MSA login service address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeMSALoginServiceAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeMSALoginServiceAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
-								<Border IsVisible="{Binding ChangeMSALoginServiceAddress}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-									<StackPanel HorizontalAlignment="Center" Margin="10">
-										<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+								<Border IsVisible="{Binding ChangeMSALoginServiceAddress}" Classes="card" Width="350">
+									<StackPanel HorizontalAlignment="Center" Margin="15">
+										<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 											<Grid.ColumnDefinitions>
 												<ColumnDefinition Width="Auto"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-											<ComboBox Grid.Column="1" SelectedIndex="{Binding MSALoginServiceProtocol}">
+											<ComboBox Grid.Column="1" SelectedIndex="{Binding MSALoginServiceProtocol}" Margin="10,0,0,0">
 												<ComboBoxItem>Http</ComboBoxItem>
 												<ComboBoxItem>Https</ComboBoxItem>
 											</ComboBox>
@@ -316,12 +341,12 @@
 												<RowDefinition Height="Auto"/>
 											</Grid.RowDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Hostname:</Label>
-											<TextBox Text="{Binding MSALoginServiceHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
-											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right"/>
+											<TextBox Text="{Binding MSALoginServiceHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
+											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right" Foreground="#b0b0b0"/>
 										</Grid>
 									</StackPanel>
 								</Border>
-								<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangeMSALoginServiceAddress}"/>
+								<Rectangle Width="350" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangeMSALoginServiceAddress}"/>
 
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -329,17 +354,17 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change PlayFab API address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePlayfabApiAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangePlayfabApiAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
-								<Border IsVisible="{Binding ChangePlayfabApiAddress}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-									<StackPanel HorizontalAlignment="Center" Margin="10">
-										<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+								<Border IsVisible="{Binding ChangePlayfabApiAddress}" Classes="card" Width="350">
+									<StackPanel HorizontalAlignment="Center" Margin="15">
+										<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 											<Grid.ColumnDefinitions>
 												<ColumnDefinition Width="Auto"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-											<ComboBox Grid.Column="1" SelectedIndex="{Binding PlayfabApiProtocol}">
+											<ComboBox Grid.Column="1" SelectedIndex="{Binding PlayfabApiProtocol}" Margin="10,0,0,0">
 												<ComboBoxItem>Http</ComboBoxItem>
 												<ComboBoxItem>Https</ComboBoxItem>
 											</ComboBox>
@@ -354,12 +379,12 @@
 												<RowDefinition Height="Auto"/>
 											</Grid.RowDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Hostname:</Label>
-											<TextBox Text="{Binding PlayfabApiHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
-											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right"/>
+											<TextBox Text="{Binding PlayfabApiHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
+											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right" Foreground="#b0b0b0"/>
 										</Grid>
 									</StackPanel>
 								</Border>
-								<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangePlayfabApiAddress}"/>
+								<Rectangle Width="350" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangePlayfabApiAddress}"/>
 
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -367,17 +392,17 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change XboxAB address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxABAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxABAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
-								<Border IsVisible="{Binding ChangeXboxABAddress}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-									<StackPanel HorizontalAlignment="Center" Margin="10">
-										<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+								<Border IsVisible="{Binding ChangeXboxABAddress}" Classes="card" Width="350">
+									<StackPanel HorizontalAlignment="Center" Margin="15">
+										<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 											<Grid.ColumnDefinitions>
 												<ColumnDefinition Width="Auto"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-											<ComboBox Grid.Column="1" SelectedIndex="{Binding XboxABProtocol}">
+											<ComboBox Grid.Column="1" SelectedIndex="{Binding XboxABProtocol}" Margin="10,0,0,0">
 												<ComboBoxItem>Http</ComboBoxItem>
 												<ComboBoxItem>Https</ComboBoxItem>
 											</ComboBox>
@@ -392,12 +417,12 @@
 												<RowDefinition Height="Auto"/>
 											</Grid.RowDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Hostname:</Label>
-											<TextBox Text="{Binding XboxABHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
-											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right"/>
+											<TextBox Text="{Binding XboxABHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
+											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right" Foreground="#b0b0b0"/>
 										</Grid>
 									</StackPanel>
 								</Border>
-								<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangeXboxABAddress}"/>
+								<Rectangle Width="350" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangeXboxABAddress}"/>
 
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -405,17 +430,17 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center" Margin="10">Change Xbox live address</Label>
-									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxLiveAddress}" OffContent="No" OnContent="Yes"></ToggleSwitch>
+									<ToggleSwitch Grid.Column="1" IsChecked="{Binding ChangeXboxLiveAddress}" OffContent="No" OnContent="Yes"/>
 								</Grid>
-								<Border IsVisible="{Binding ChangeXboxLiveAddress}" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-									<StackPanel HorizontalAlignment="Center" Margin="10">
-										<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+								<Border IsVisible="{Binding ChangeXboxLiveAddress}" Classes="card" Width="350">
+									<StackPanel HorizontalAlignment="Center" Margin="15">
+										<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 											<Grid.ColumnDefinitions>
 												<ColumnDefinition Width="Auto"/>
 												<ColumnDefinition Width="Auto"/>
 											</Grid.ColumnDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-											<ComboBox Grid.Column="1" SelectedIndex="{Binding XboxLiveProtocol}">
+											<ComboBox Grid.Column="1" SelectedIndex="{Binding XboxLiveProtocol}" Margin="10,0,0,0">
 												<ComboBoxItem>Http</ComboBoxItem>
 												<ComboBoxItem>Https</ComboBoxItem>
 											</ComboBox>
@@ -430,49 +455,49 @@
 												<RowDefinition Height="Auto"/>
 											</Grid.RowDefinitions>
 											<Label Grid.Column="0" VerticalAlignment="Center">Hostname:</Label>
-											<TextBox Text="{Binding XboxLiveHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
-											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right"/>
+											<TextBox Text="{Binding XboxLiveHostname}" Grid.Column="1" PlaceholderText="mce.com" PlaceholderForeground="#808080" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
+											<TextBlock Text="Use hostname only, not IP" Grid.Row="1" Grid.ColumnSpan="2" FontSize="10" Opacity="0.6" HorizontalAlignment="Right" Foreground="#b0b0b0"/>
 										</Grid>
 									</StackPanel>
 								</Border>
-								<Rectangle Width="350" Height="0.5" Fill="{DynamicResource SystemControlForegroundBaseHighBrush}" Margin="0,5" IsVisible="{Binding !ChangeXboxLiveAddress}"/>
+								<Rectangle Width="350" Height="0.5" Fill="#3a3a3a" Margin="0,5" IsVisible="{Binding !ChangeXboxLiveAddress}"/>
 							</StackPanel>
 						</Border>
 					</StackPanel>
 				</StackPanel>
 
 			</StackPanel>
-				</ScrollViewer>
-				<ScrollViewer Grid.Row="1" IsVisible="{Binding IsIosSelected}" AllowAutoHide="False">
-					<StackPanel VerticalAlignment="Top" Margin="0 0 0 60">
-						<Grid HorizontalAlignment="Center" Margin="0 0 0 15">
+						</ScrollViewer>
+						<ScrollViewer Grid.Row="1" IsVisible="{Binding IsIosSelected}" AllowAutoHide="False" Margin="0,3,0,0">
+							<StackPanel VerticalAlignment="Top" Margin="0,10,0,30">
+						<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="Auto"/>
 								<ColumnDefinition Width="Auto"/>
 							</Grid.ColumnDefinitions>
-							<TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding IpaFile}" Margin="0, 0, 10, 0"/>
-							<Button Grid.Column="1" Click="PickIpaFile">Select</Button>
+							<TextBlock Grid.Column="0" VerticalAlignment="Center" Text="{Binding IpaFile}" Margin="0,0,10,0" Foreground="#b0b0b0" MaxWidth="200" TextTrimming="CharacterEllipsis"/>
+							<Button Grid.Column="1" Click="PickIpaFile" Classes="select">Select IPA</Button>
 						</Grid>
-						<Border BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350">
-							<StackPanel HorizontalAlignment="Center" Margin="10">
-								<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+						<Border Classes="card" Width="360">
+							<StackPanel HorizontalAlignment="Center" Margin="15">
+								<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 									<Grid.ColumnDefinitions>
 										<ColumnDefinition Width="Auto"/>
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Protocol:</Label>
-									<ComboBox Grid.Column="1" SelectedIndex="{Binding IosProtocol}">
+									<ComboBox Grid.Column="1" SelectedIndex="{Binding IosProtocol}" Margin="10,0,0,0">
 										<ComboBoxItem>Http</ComboBoxItem>
 										<ComboBoxItem>Https</ComboBoxItem>
 									</ComboBox>
 								</Grid>
-								<Grid HorizontalAlignment="Center" Margin="0 0 0 10">
+								<Grid HorizontalAlignment="Center" Margin="0,0,0,10">
 									<Grid.ColumnDefinitions>
 										<ColumnDefinition Width="Auto"/>
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">Hostname/IP:</Label>
-									<TextBox Text="{Binding IosHostname}" Grid.Column="1" PlaceholderText="192.168.0.x" MaxLength="100" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding IosHostname}" Grid.Column="1" PlaceholderText="192.168.0.x" MaxLength="100" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 								<Grid HorizontalAlignment="Center">
 									<Grid.ColumnDefinitions>
@@ -480,19 +505,25 @@
 										<ColumnDefinition Width="Auto"/>
 									</Grid.ColumnDefinitions>
 									<Label Grid.Column="0" VerticalAlignment="Center">App name:</Label>
-									<TextBox Text="{Binding IosAppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200"/>
+									<TextBox Text="{Binding IosAppName}" Grid.Column="1" MaxLength="50" TextWrapping="Wrap" MaxWidth="200" Margin="10,0,0,0"/>
 								</Grid>
 							</StackPanel>
 						</Border>
-						<Border BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Width="350" Margin="0 10 0 0">
-							<TextBlock TextWrapping="Wrap" Margin="10" Text="Warning: Custom login server is currently not supported for iOS due to limitations."/>
+						<Border Classes="card" Width="360" Margin="0,10,0,0">
+							<TextBlock TextWrapping="Wrap" Margin="15" Foreground="#b0b0b0" Text="Warning: Custom login server is currently not supported for iOS due to limitations."/>
 						</Border>
 					</StackPanel>
-				</ScrollViewer>
-			</Grid>
-		</Grid>
+						</ScrollViewer>
+					</Grid>
+				</Grid>
 
-		<Button Margin="10" Click="Patch" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="30" Grid.Row="2">Patch</Button>
-		<TextBlock Grid.Row="2" Text="{Binding AssemblyVersion, StringFormat='v{0}'}" FontSize="12" Foreground="Gray" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,10"/>
+				<Border Grid.Row="2" Padding="10" BorderBrush="#3a3a3a" BorderThickness="0,3,0,0">
+					<Grid>
+						<Button Click="Patch" HorizontalAlignment="Center" FontSize="20" Classes="primary" Padding="36,10" FontFamily="{StaticResource FontMinecraftBold}">Patch</Button>
+						<TextBlock Text="{Binding AssemblyVersion, StringFormat='v{0}'}" FontSize="12" Foreground="#808080" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+					</Grid>
+				</Border>
+			</Grid>
+		</Border>
 	</Grid>
 </UserControl>

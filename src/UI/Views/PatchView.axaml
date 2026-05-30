@@ -7,33 +7,41 @@
              x:Class="MCEPatcher.UI.Views.PatchView"
              x:DataType="vm:PatchViewModel">
   <Design.DataContext>
-    <!-- This only sets the DataContext for the previewer in an IDE,
-         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-	  <vm:PatchViewModel />
+    <vm:PatchViewModel />
   </Design.DataContext>
-	<UserControl.Styles>
-	</UserControl.Styles>
 
-	<Grid HorizontalAlignment="Stretch" RowDefinitions="1*, 4*, 1*">
-		<Label Grid.Row="0" FontSize="40" VerticalAlignment="Center" HorizontalAlignment="Center">
-			Minecraft Earth Patcher
-		</Label>
-		<Border Grid.Row="1" HorizontalAlignment="Center" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseHighBrush}" CornerRadius="7" Margin="10" Padding="5">
-			<ScrollViewer x:Name="scrollViewer" AllowAutoHide="False">
-			<StackPanel x:Name="chat" MinWidth="250" VerticalAlignment="Stretch">
-			</StackPanel>
-			</ScrollViewer>
-		</Border>
-		<Grid x:Name="finishedContainer" Grid.Row="2" HorizontalAlignment="Center" IsVisible="False">
-			<Grid.ColumnDefinitions>
-				<ColumnDefinition Width="Auto"/>
-				<ColumnDefinition Width="Auto"/>
-			</Grid.ColumnDefinitions>
-			<Button Grid.Column="0" Margin="0 0 5 0" FontSize="20" Click="Back">Back</Button>
-			<Button Grid.Column="1" FontSize="16" Click="OpenPatchedAPKLocation">
-				Open patched file location
-			</Button>
-		</Grid>
-	</Grid>
-	
+  <Grid>
+    <Image Stretch="UniformToFill" Source="avares://MCEPatcher.UI/Assets/Backgrounds/background.png"/>
+    <Rectangle Fill="#99000000"/>
+
+    <Border Background="#2a2a2a" BorderBrush="#1a1a1a" BorderThickness="4" CornerRadius="4" Margin="16">
+      <Grid RowDefinitions="Auto, *, Auto" HorizontalAlignment="Stretch">
+
+        <Border Grid.Row="0" Padding="16,20,16,12">
+          <StackPanel>
+            <TextBlock Text="PATCHING..." FontFamily="{StaticResource FontMinecraft}" Foreground="#0195FF" HorizontalAlignment="Center" FontSize="18" LetterSpacing="4" TextWrapping="Wrap" TextAlignment="Center"/>
+            <TextBlock Text="MINECRAFT EARTH PATCHER" FontFamily="{StaticResource FontMinecraftSeven}" Foreground="#808080" HorizontalAlignment="Center" FontSize="11" LetterSpacing="2" TextWrapping="Wrap" TextAlignment="Center" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#1a1a1a" BorderBrush="#3a3a3a" BorderThickness="3" CornerRadius="4" Margin="16,0,16,0">
+          <ScrollViewer x:Name="scrollViewer" AllowAutoHide="False" Margin="4">
+            <StackPanel x:Name="chat" MinWidth="250" VerticalAlignment="Stretch" Margin="8">
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+
+        <Grid x:Name="finishedContainer" Grid.Row="2" HorizontalAlignment="Center" IsVisible="False" Margin="0,16,0,16">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Click="Back" Classes="primary" FontSize="16" Padding="24,8" FontFamily="{StaticResource FontMinecraftBold}" Margin="0,0,8,0">Back</Button>
+          <Button Grid.Column="1" Click="OpenPatchedAPKLocation" Classes="primary" FontSize="14" Padding="20,8" FontFamily="{StaticResource FontMinecraftBold}">Open patched file location</Button>
+        </Grid>
+
+      </Grid>
+    </Border>
+  </Grid>
+
 </UserControl>
